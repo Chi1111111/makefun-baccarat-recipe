@@ -11,4 +11,7 @@ mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, entry);
 if (readFileSync(outPath, "utf8") !== entry) throw new Error("Read-back verification failed");
+if (entry.length > 1000) throw new Error("Recipe exceeds 1000 characters");
+if (!entry.includes("Patch-test")) throw new Error("Recipe safety note missing");
+console.log(`Recipe ready at ${entry.length} characters`);
 console.log(entry);
